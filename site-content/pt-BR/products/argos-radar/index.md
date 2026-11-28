@@ -1,6 +1,6 @@
 ---
 title: Argos Radar · Merovelis IA
-description: Radar de sinais para operações críticas: monitoramento, alertas e detecção de anomalias.
+description: 'Radar de sinais para operações críticas: monitoramento, alertas e detecção de anomalias.'
 eyebrow: Produto
 lead: Monitoramento inteligente e detecção de anomalias para operações críticas.
 ---

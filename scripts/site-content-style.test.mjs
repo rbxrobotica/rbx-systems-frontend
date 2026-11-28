@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { load as parseYaml } from 'js-yaml';
 
 const walk = (directory) =>
   readdirSync(directory).flatMap((name) => {
@@ -22,4 +23,17 @@ test('the pages and the interface strings carry no em dash and no en dash', () =
   ];
   const found = files.filter((file) => /[—–]/.test(readFileSync(file, 'utf8')));
   assert.deepEqual(found, []);
+});
+
+// The Content Gateway reads a page whose frontmatter is not valid YAML as a
+// page with no title and no description, without an error. Two stored pages
+// were in that state until 2026-11-28 (a colon inside an unquoted value).
+test('the frontmatter of every page is valid YAML and names a title', () => {
+  for (const file of walk('site-content').filter((name) => name.endsWith('index.md'))) {
+    const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'));
+    assert.ok(match, `${file} has no frontmatter`);
+    let meta;
+    assert.doesNotThrow(() => (meta = parseYaml(match[1])), `${file} frontmatter`);
+    assert.equal(typeof meta?.title, 'string', `${file} has no title`);
+  }
 });

@@ -1,6 +1,6 @@
 ---
 title: Argos Radar · Merovelis AI
-description: Signal radar for critical operations: monitoring, alerts and anomaly detection.
+description: 'Signal radar for critical operations: monitoring, alerts and anomaly detection.'
 eyebrow: Product
 lead: Intelligent monitoring and anomaly detection for critical operations.
 ---
