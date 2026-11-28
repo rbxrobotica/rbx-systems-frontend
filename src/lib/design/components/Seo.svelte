@@ -30,7 +30,11 @@
   // The path already carries the locale segment, so it is the whole address.
   const pageUrl = $derived(canonical ?? `${SITE_ORIGIN}${$page.url.pathname}`);
   const siteName = $derived(locale === 'pt-BR' ? 'Merovelis IA' : 'Merovelis AI');
-  const fullTitle = $derived(`${title} · ${siteName}`);
+  // Titles of stored service and product pages already end in the site name;
+  // it is not said twice.
+  const fullTitle = $derived(
+    title.endsWith(` · ${siteName}`) || title === siteName ? title : `${title} · ${siteName}`
+  );
   // Crawlers require an absolute og:image; covers arrive as site-relative
   // proxy paths (/api/blog/cover/...), same absolutization as the schema.
   const ogImage = $derived(
