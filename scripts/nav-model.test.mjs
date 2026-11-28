@@ -317,9 +317,9 @@ test('every loader shape names its page in the trail and in BreadcrumbList', () 
     ],
     ['/journal/tag/risk', { ...layout, tag: 'risk', posts: [] }, 'risk'],
     [
-      '/produtos/maestro',
-      { ...layout, page: { title: 'RBX Maestro — RBX Systems' }, slug: 'maestro' },
-      'RBX Maestro'
+      '/produtos/ledger',
+      { ...layout, page: { title: 'Merovelis Ledger · Merovelis IA' }, slug: 'ledger' },
+      'Merovelis Ledger'
     ],
     ['/produtos/sem-pagina', { ...layout, page: null, slug: 'sem-pagina' }, 'sem-pagina'],
     [

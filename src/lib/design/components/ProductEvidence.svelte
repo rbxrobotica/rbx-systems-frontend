@@ -146,7 +146,7 @@
             <span class="source-path">{item.path}</span>
             <span
               >{copy.lines}
-              {item.startLine}–{item.startLine + item.code.split('\n').length - 1}</span
+              {item.startLine}-{item.startLine + item.code.split('\n').length - 1}</span
             >
           </div>
           <!-- Keyboard users must be able to focus and scroll this overflowing code region. -->

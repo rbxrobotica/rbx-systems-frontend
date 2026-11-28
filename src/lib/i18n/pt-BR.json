@@ -22,7 +22,6 @@
     "partnership": "Parceria",
     "company": "Empresa",
     "overview": "Visão geral",
-    "diagnostic": "Diagnóstico",
     "language": "Idioma",
     "primary": "Principal",
     "breadcrumb": "Caminho",
@@ -256,10 +255,6 @@
   "partnership": {
     "headline": "Parceria de engenharia para software complexo",
     "body": "A Merovelis é a parceira de engenharia de founders cujo produto cresceu além de abordagens generalistas. Diagnóstico, modernização, plataforma, IA governada e operação continuada."
-  },
-  "diagnostic": {
-    "headline": "Technical Product Review",
-    "body": "Diagnóstico técnico independente do seu produto. Escopo fixo. Uma a duas semanas. Read-only. O ponto de partida."
   },
   "robson": {
     "headline": "Robson · motor de execução e risco",
