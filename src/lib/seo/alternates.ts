@@ -121,7 +121,11 @@ export const RETIRED_PATHS: Record<string, string> = {
   // stored content, so it answered 404. Retired on 2026-11-28 (owner): its two
   // addresses go to the service that describes the diagnostic.
   '/diagnostico': '/servicos/consultoria-tecnica',
-  '/diagnostic': '/servicos/consultoria-tecnica'
+  '/diagnostic': '/servicos/consultoria-tecnica',
+  // Maestro left the brand architecture (rbx-governance ADR-0030). Its page
+  // was removed from the site on 2026-11-28 (owner).
+  '/produtos/maestro': '/produtos',
+  '/products/maestro': '/produtos'
 };
 
 /**

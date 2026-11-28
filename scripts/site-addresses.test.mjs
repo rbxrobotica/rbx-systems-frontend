@@ -143,8 +143,8 @@ test('a path is spelled for a language, and a link written as a site path gets i
     ['en', '/sobre', '/about'],
     ['pt-BR', '/about', '/sobre'],
     ['en', '/produtos/robson', '/products/robson'],
-    ['en', '/produtos/maestro', '/products/maestro'],
-    ['pt-BR', '/products/maestro', '/produtos/maestro'],
+    ['en', '/produtos/ledger', '/products/ledger'],
+    ['pt-BR', '/products/ledger', '/produtos/ledger'],
     ['en', '/servicos/agentes-de-ia', '/services/ai-agents'],
     ['en', '/services/agentes-de-ia', '/services/ai-agents'],
     ['pt-BR', '/servicos/ai-agents', '/servicos/agentes-de-ia'],
@@ -314,7 +314,7 @@ test('each earlier host sends every page, in one hop, to the same page in its la
     to('rbx.ia.br', '/blog/2026-01-01-um-post'),
     `${SITE_ORIGIN}/pt-br/blog/2026-01-01-um-post`
   );
-  assert.equal(to('rbxsystems.ch', '/produtos/maestro'), `${SITE_ORIGIN}/en/products/maestro`);
+  assert.equal(to('rbxsystems.ch', '/produtos/ledger'), `${SITE_ORIGIN}/en/products/ledger`);
   assert.equal(
     to('rbxsystems.ch', '/services/agentes-de-ia'),
     `${SITE_ORIGIN}/en/services/ai-agents`
@@ -572,7 +572,7 @@ test('a page path without a segment goes to the language of its spelling, or to 
     ['/about', '/en/about'],
     ['/products/robson', '/en/products/robson'],
     ['/servicos/llmops', '/pt-br/servicos/llmops'],
-    ['/produtos/maestro', '/pt-br/produtos/maestro'],
+    ['/produtos/ledger', '/pt-br/produtos/ledger'],
     ['/contato/', '/pt-br/contato']
   ]) {
     assert.deepEqual(
@@ -618,7 +618,7 @@ test('under a segment, a retired name or the spelling of the other language goes
   for (const [pathname, location] of [
     ['/en/sobre', '/en/about'],
     ['/pt-br/about', '/pt-br/sobre'],
-    ['/en/produtos/maestro', '/en/products/maestro'],
+    ['/en/produtos/ledger', '/en/products/ledger'],
     ['/en/servicos/agentes-de-ia', '/en/services/ai-agents'],
     ['/pt-br/services/ai-agents', '/pt-br/servicos/agentes-de-ia'],
     ['/en/aboutus', '/en/about'],
