@@ -344,7 +344,11 @@ test('each earlier host sends every page, in one hop, to the same page in its la
 
 test('retired names of the previous sites still land on the live page', () => {
   for (const [retired, live] of Object.entries(RETIRED_PATHS)) {
-    assert.ok(staticPages.includes(live), `${retired} points at ${live}, which is not a route`);
+    // A service page is a route by its slug, as in the table of live pages.
+    assert.ok(
+      staticPages.includes(live) || /^\/(services|servicos)\/[a-z-]+$/.test(live),
+      `${retired} points at ${live}, which is not a route`
+    );
     for (const [host, locale] of LEGACY_HOSTS) {
       const expected = `${SITE_ORIGIN}${alternates.localizedHref(locale, live)}`;
       assert.equal(resolveRedirect(onHost(host, retired)).location, expected, `${host}${retired}`);

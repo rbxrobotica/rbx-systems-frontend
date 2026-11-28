@@ -22,7 +22,6 @@
     "partnership": "Partnership",
     "company": "Company",
     "overview": "Overview",
-    "diagnostic": "Diagnostic",
     "language": "Language",
     "primary": "Primary",
     "breadcrumb": "You are here",
@@ -256,10 +255,6 @@
   "partnership": {
     "headline": "Engineering partnership for complex software",
     "body": "Merovelis is the engineering partner for founders whose product outgrew generalist approaches. Diagnosis, modernization, platform, governed AI, and continued operation."
-  },
-  "diagnostic": {
-    "headline": "Technical Product Review",
-    "body": "An independent technical diagnosis of your product. Fixed scope. One to two weeks. Read-only. The starting point."
   },
   "robson": {
     "headline": "Robson · execution and risk engine",

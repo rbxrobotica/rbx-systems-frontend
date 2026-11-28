@@ -65,8 +65,6 @@ export const LOCALE_PATH_MAP: Record<string, { 'pt-BR': string; en: string }> = 
   '/team': { 'pt-BR': '/equipe', en: '/team' },
   '/parceria': { 'pt-BR': '/parceria', en: '/partnership' },
   '/partnership': { 'pt-BR': '/parceria', en: '/partnership' },
-  '/diagnostico': { 'pt-BR': '/diagnostico', en: '/diagnostic' },
-  '/diagnostic': { 'pt-BR': '/diagnostico', en: '/diagnostic' },
   '/produtos/robson': { 'pt-BR': '/produtos/robson', en: '/products/robson' },
   '/products/robson': { 'pt-BR': '/produtos/robson', en: '/products/robson' },
   '/produtos/briefing-btc': { 'pt-BR': '/produtos/briefing-btc', en: '/products/briefing-btc' },
@@ -118,7 +116,12 @@ export const RETIRED_PATHS: Record<string, string> = {
   '/gerador-leads': '/produtos',
   '/robo-trader': '/produtos/robson',
   // Exact path only: /blog/[slug] remains the live post route.
-  '/blog': '/journal'
+  '/blog': '/journal',
+  // The diagnostic page was in the menu and the sitemap from 2026-07-09 with no
+  // stored content, so it answered 404. Retired on 2026-11-28 (owner): its two
+  // addresses go to the service that describes the diagnostic.
+  '/diagnostico': '/servicos/consultoria-tecnica',
+  '/diagnostic': '/servicos/consultoria-tecnica'
 };
 
 /**

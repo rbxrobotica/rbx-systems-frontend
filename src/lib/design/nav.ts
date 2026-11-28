@@ -94,7 +94,6 @@ export const NAV_SECTIONS: NavSection[] = [
       // What the partnership delivers. It was a section of its own until
       // 2026-11-23, when products became the first thing the site says.
       { path: '/solucoes', labelKey: 'nav.solutions', under: ['/servicos'] },
-      { path: '/diagnostico', labelKey: 'nav.diagnostic' },
       { path: '/cases', labelKey: 'nav.cases' },
       { path: '/atelier', labelKey: 'nav.atelier' }
     ]
