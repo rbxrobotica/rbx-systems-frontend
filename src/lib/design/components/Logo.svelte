@@ -2,23 +2,30 @@
   /**
    * Merovelis lockup: the mark (block with two opposite 45° chamfers) and the
    * wordmark set in type. The mark is the only drawn element; "Merovelis" and
-   * "Systems" are text so they stay crisp and readable by screen readers. The
-   * name is written "Merovelis", never in capitals. Rules: BRAND-MARK.md in the
+   * the descriptor are text so they stay crisp and readable by screen readers.
+   * The descriptor follows the public name of the house in the language of the
+   * page: "AI" in English, "IA" in Portuguese. The name is written
+   * "Merovelis", never in capitals. Rules: BRAND-MARK.md in the
    * atelier.
    *
-   * - stacked: mark + "Merovelis" over "SYSTEMS" (desktop header)
+   * - stacked: mark + "Merovelis" over "AI" or "IA" (desktop header)
    * - compact: mark + "Merovelis" (mobile header; the header hides the name
    *   up to 363px wide, where it does not fit)
-   * - horizontal: mark + "Merovelis Systems" on one line (footer, documents)
+   * - horizontal: mark + "Merovelis AI" or "Merovelis IA" on one line (footer, documents)
    * - mark: the mark alone (favicon-like uses)
    */
+  import type { Locale } from '$types/content';
+
   interface Props {
+    locale: Locale;
     /** Mark size in px. The wordmark sizes are fixed per variant. */
     size?: number;
     variant?: 'stacked' | 'compact' | 'horizontal' | 'mark';
   }
 
-  let { size = 28, variant = 'stacked' }: Props = $props();
+  let { locale, size = 28, variant = 'stacked' }: Props = $props();
+
+  const descriptor = $derived(locale === 'pt-BR' ? 'IA' : 'AI');
 </script>
 
 <span class="logo logo--{variant}">
@@ -28,13 +35,13 @@
   {#if variant === 'stacked'}
     <span class="stack">
       <span class="wm">Merovelis</span>
-      <span class="sys">Systems</span>
+      <span class="sys">{descriptor}</span>
     </span>
   {:else if variant === 'compact'}
     <span class="wm">Merovelis</span>
   {:else if variant === 'horizontal'}
     <span class="wm">Merovelis</span>
-    <span class="sys-h">Systems</span>
+    <span class="sys-h">{descriptor}</span>
   {/if}
 </span>
 

@@ -50,8 +50,8 @@
         class="brand"
         aria-label={locale === 'pt-BR' ? 'Merovelis IA' : 'Merovelis AI'}
       >
-        <span class="brand-desktop"><Logo size={28} variant="stacked" /></span>
-        <span class="brand-mobile"><Logo size={24} variant="compact" /></span>
+        <span class="brand-desktop"><Logo {locale} size={28} variant="stacked" /></span>
+        <span class="brand-mobile"><Logo {locale} size={24} variant="compact" /></span>
       </a>
 
       <div class="tools">
