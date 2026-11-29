@@ -22,7 +22,7 @@
         href={href('/')}
         class="footer-logo"
         aria-label={locale === 'pt-BR' ? 'Merovelis IA' : 'Merovelis AI'}
-        ><Logo size={24} variant="horizontal" /></a
+        ><Logo {locale} size={24} variant="horizontal" /></a
       >
       <p class="rbx-caption">{tr('footer.description')}</p>
     </div>
