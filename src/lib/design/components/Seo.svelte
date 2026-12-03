@@ -44,7 +44,7 @@
       ? image.startsWith('http')
         ? image
         : `${SITE_ORIGIN}${image}`
-      : `${SITE_ORIGIN}/brand/rbx-og.jpg`
+      : `${SITE_ORIGIN}/brand/merovelis-og-v1.jpg`
   );
   const ogLocale = $derived(locale === 'pt-BR' ? 'pt_BR' : 'en_US');
 

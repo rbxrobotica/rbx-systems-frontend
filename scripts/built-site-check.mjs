@@ -484,6 +484,26 @@ check(
 // an old page or an old preview points at keeps answering.
 check('rbx.ia.br /favicon.svg is served', (await hop('A', '/favicon.svg', br))[0], 200);
 check('rbx.ia.br /brand/rbx-og.jpg is served', (await hop('A', '/brand/rbx-og.jpg', br))[0], 200);
+const merovelisPreviewPath = '/brand/merovelis-og-v1.jpg';
+const merovelisPreviewUrl = `${SITE}${merovelisPreviewPath}`;
+const merovelisPreview = await get('A', merovelisPreviewPath, site);
+check(
+  'Merovelis share image is served as a JPEG',
+  [merovelisPreview.status, merovelisPreview.headers['content-type']],
+  [200, 'image/jpeg']
+);
+for (const pathname of ['/pt-br?utm_source=whatsapp', '/en']) {
+  const page = await get('A', pathname, site);
+  check(
+    `A ${pathname} advertises the Merovelis share image`,
+    [
+      page.status,
+      page.body.includes(`<meta property="og:image" content="${merovelisPreviewUrl}"`),
+      page.body.includes(`<meta name="twitter:image" content="${merovelisPreviewUrl}"`)
+    ],
+    [200, true, true]
+  );
+}
 
 // One hop from an earlier address to the page, whatever needs fixing on the way.
 for (const [label, headers, pathname, landing] of [
