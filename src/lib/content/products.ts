@@ -77,11 +77,11 @@ export const productsContent: Record<Locale, ProductsContent> = {
         category: 'Logística & operações críticas',
         context: 'Acesso antecipado',
         description:
-          'Sala de situação para logística. Operações distantes da base dependem de mover pessoas e equipamentos por mar, ar e terra, com janelas curtas e pouca infraestrutura de apoio. O Strategos reúne os dados que a operação já tem e mostra custo, risco e capacidade no mesmo lugar, com cada decisão registrada.',
+          'O Strategos é uma sala de situação com IA para logística e operações críticas. Ele relaciona sinais de fornecedores, estoque e entregas aos custos e recebimentos previstos, para que cada área compare respostas e aja antes que o imprevisto se propague.',
         capabilities: [
-          'Custo, risco e capacidade',
-          'Decisões com evidências',
-          'Memória da operação'
+          'Alertas de risco operacional',
+          'Simulação de custos e caixa',
+          'Decisões rastreáveis'
         ],
         href: 'https://strategos.gr',
         linkLabel: 'Site do Strategos'
@@ -253,8 +253,12 @@ export const productsContent: Record<Locale, ProductsContent> = {
         category: 'Logistics & critical operations',
         context: 'Early access',
         description:
-          'A situation room for logistics. Operations far from their base depend on moving people and equipment by sea, air and land, with short windows and little supporting infrastructure. Strategos brings together the data the operation already holds and shows cost, risk and capacity in one place, with every decision recorded.',
-        capabilities: ['Cost, risk and capacity', 'Evidence-based decisions', 'Operational memory'],
+          'Strategos is an AI situation room for logistics and critical operations. It connects supplier, inventory and delivery signals to projected costs and cash receipts, so teams can compare responses and act before disruptions spread.',
+        capabilities: [
+          'Operational risk alerts',
+          'Cost and cash flow simulation',
+          'Traceable decisions'
+        ],
         href: 'https://strategos.gr',
         linkLabel: 'Strategos website'
       },

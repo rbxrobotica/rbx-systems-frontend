@@ -70,11 +70,11 @@ test('every navigation href is a real route under the segment and in the spellin
       ...nav.STANDALONE_PAGES
     ];
     for (const item of [...items, ...items.flatMap((entry) => entry.pages ?? [])]) {
-      const href = alternates.localizedHref(locale, item.path);
+      const href = alternates.siteHref(locale, item.path);
       // eslint-disable-next-line security/detect-object-injection -- locale iterates LOCALES
       assert.ok(href.startsWith(`${LOCALE_PREFIX[locale]}/`), `${locale}: ${href}`);
       assert.ok(
-        staticRoutes.includes(stripLocalePrefix(href)),
+        staticRoutes.includes(stripLocalePrefix(href.split('#')[0])),
         `${locale}: ${href} is not a route`
       );
     }
@@ -82,6 +82,24 @@ test('every navigation href is a real route under the segment and in the spellin
   assert.equal(alternates.localizedHref('en', '/sobre'), '/en/about');
   assert.equal(alternates.localizedHref('pt-BR', '/about'), '/pt-br/sobre');
   assert.equal(alternates.localizedHref('en', '/'), '/en');
+});
+
+test('Products links to the portfolio overview and its two featured products', () => {
+  const products = nav.NAV_SECTIONS.find((section) => section.key === 'products');
+  for (const [locale, path, overview] of [
+    ['pt-BR', '/pt-br/produtos', 'Visão geral'],
+    ['en', '/en/products', 'Overview']
+  ]) {
+    const links = products.children.map((item) => [
+      nav.navLabel(locale, item),
+      alternates.siteHref(locale, item.path)
+    ]);
+    assert.deepEqual(links, [
+      [overview, path],
+      ['Strategos', `${path}#strategos`],
+      ['Verentir', `${path}#verentir`]
+    ]);
+  }
 });
 
 test('a route requested in the spelling of the other language resolves the same way', () => {
