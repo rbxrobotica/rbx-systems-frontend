@@ -33,19 +33,16 @@ interface ProductsContent {
     Product,
     'id' | 'name' | 'description' | 'context' | 'href' | 'linkLabel'
   >[];
-  platformEyebrow: string;
-  platformTitle: string;
-  platformLead: string;
-  layers: { title: string; description: string; components: string }[];
-  foundationLabel: string;
-  foundation: string;
-  sovereigntyTitle: string;
-  sovereigntyLead: string;
-  principles: { title: string; description: string }[];
-  evolutionTitle: string;
-  evolutionLead: string;
-  evolutionCards: { title: string; description: string }[];
-  evolutionNote: string;
+  decisionWorkflow: {
+    title: string;
+    lead: string;
+    steps: { title: string; description: string }[];
+    metricsLabel: string;
+    metrics: string;
+    closeTitle: string;
+    closeLead: string;
+    simulationLabel: string;
+  };
   referencesTitle: string;
   referencesLead: string;
   references: { name: string; title: string; description: string; href?: string; label?: string }[];
@@ -144,74 +141,36 @@ export const productsContent: Record<Locale, ProductsContent> = {
         linkLabel: 'Arquitetura no Journal'
       }
     ],
-    platformEyebrow: 'Capacidade de implementação',
-    platformTitle: 'Engenharia para plataformas de conteúdo pago.',
-    platformLead:
-      'Publicação, identidade e pagamentos compõem a arquitetura de uma plataforma de conteúdo pago. Na Engineering Partnership, o roadmap acordado define as integrações e responsabilidades de implementação.',
-    layers: [
-      {
-        title: 'Publicar',
-        description: 'Conteúdo organizado em um CMS, com arquivos em armazenamento privado.',
-        components: 'Acervo · Edições · Arquivos'
-      },
-      {
-        title: 'Gerir o acesso',
-        description: 'Identidade, planos e pagamentos conectados às permissões de cada usuário.',
-        components: 'Conta · Assinatura · Permissões'
-      },
-      {
-        title: 'Entregar',
-        description: 'Área de membros com leitura e downloads autorizados no servidor.',
-        components: 'Portal · Histórico · Downloads'
-      }
-    ],
-    foundationLabel: 'Infraestrutura da plataforma',
-    foundation: 'Identidade · Armazenamento · APIs · Deploy · Observabilidade',
-    sovereigntyTitle: 'Infraestrutura soberana. Decisões explícitas sobre os dados.',
-    sovereigntyLead:
-      'A arquitetura trata a soberania dos dados do usuário como requisito a definir: hospedagem, permissões, formatos de exportação e recuperação entram no roadmap e nos critérios de aceite da parceria.',
-    principles: [
-      {
-        title: 'Controle da infraestrutura',
-        description:
-          'Definir quem opera a hospedagem e o armazenamento e quais serviços externos participam da solução.'
-      },
-      {
-        title: 'Controle de acesso',
-        description:
-          'Projetar permissões e isolamento para que cada usuário acesse apenas o conteúdo autorizado.'
-      },
-      {
-        title: 'Portabilidade planejada',
-        description:
-          'Definir formatos de exportação, retenção e recuperação antes da implementação, conforme os requisitos dos usuários.'
-      }
-    ],
-    evolutionTitle: 'Blockchain, metaverso e IA',
-    evolutionLead:
-      'Frentes de evolução para plataformas de conteúdo na estratégia B2B da Merovelis. Cada uma pode integrar o roadmap da Engineering Partnership, conforme o modelo de negócio e os requisitos dos usuários.',
-    evolutionCards: [
-      {
-        title: 'Blockchain e proveniência',
-        description:
-          'Registros verificáveis da origem e integridade do conteúdo, conectados à identidade e às regras de acesso. Conteúdo privado e dados pessoais permanecem fora da cadeia, com armazenamento e permissões próprios.'
-      },
-      {
-        title: 'Metaverso e ambientes imersivos',
-        description:
-          'Espaços virtuais e experiências 3D para formação, eventos e comunidades, integrados à identidade e à assinatura da plataforma.'
-      },
-      {
-        title: 'IA na experiência',
-        description:
-          'Assistentes contextuais, descoberta de conteúdo e interação por texto ou voz para personalizar a experiência, com consentimento, controle de acesso e avaliação de qualidade.'
-      }
-    ],
-    evolutionNote:
-      'A soberania dos dados depende do conjunto: armazenamento, gestão de chaves, permissões e portabilidade. Blockchain contribui com registros verificáveis; o escopo de cada integração é definido e validado na parceria.',
+    decisionWorkflow: {
+      title: 'Como um imprevisto muda a projeção de caixa',
+      lead: 'Um atraso de fornecedor pode comprometer a janela de entrega e adiar um recebimento. O Strategos conecta o aviso aos compromissos da operação e à projeção de caixa para que Logística e Financeiro avaliem o que ainda dá tempo de fazer.',
+      steps: [
+        {
+          title: 'Identificar o que mudou',
+          description:
+            'Relacione o novo prazo ao pedido, ao estoque e às entregas afetadas. Registre a fonte do aviso, a previsão atualizada e o que já foi confirmado.'
+        },
+        {
+          title: 'Comparar respostas',
+          description:
+            'Avalie o custo adicional e as datas de recebimento ao aguardar o fornecedor, acelerar o transporte ou dividir a entrega.'
+        },
+        {
+          title: 'Registrar a decisão',
+          description:
+            'A pessoa responsável escolhe a ação. O registro reúne as evidências, a justificativa e o desfecho para ajudar na decisão seguinte.'
+        }
+      ],
+      metricsLabel: 'O que o Financeiro acompanha',
+      metrics: 'Desvio do orçamento · Margem bruta · Saldo de caixa projetado',
+      closeTitle: 'Da decisão ao fechamento',
+      closeLead:
+        'Ao comparar orçamento, previsão e realizado, o Financeiro pode identificar quais recebimentos mudaram de período e quais custos reduziram a margem. O histórico da decisão ajuda a rastrear a origem de cada desvio.',
+      simulationLabel: 'Ver a simulação de caixa'
+    },
     referencesTitle: 'Referências de implementação',
     referencesLead:
-      'O Portal e o Journal orientam estas capacidades técnicas. As referências abaixo descrevem os mecanismos; a parceria de engenharia tem contratação própria.',
+      'O Portal e o Journal mostram como a Merovelis aplica sua infraestrutura a outros projetos.',
     references: [
       {
         name: 'Portal Merovelis',
@@ -320,74 +279,36 @@ export const productsContent: Record<Locale, ProductsContent> = {
         linkLabel: 'Architecture in the Journal'
       }
     ],
-    platformEyebrow: 'Implementation capabilities',
-    platformTitle: 'Engineering for paid content platforms.',
-    platformLead:
-      'Publishing, identity and payments form the architecture of a paid content platform. Within the Engineering Partnership, the agreed roadmap defines the integrations and implementation responsibilities.',
-    layers: [
-      {
-        title: 'Publish',
-        description: 'Content organized in a CMS, with files held in private storage.',
-        components: 'Collection · Editions · Files'
-      },
-      {
-        title: 'Manage access',
-        description: 'Identity, plans and payments connected to each user’s permissions.',
-        components: 'Account · Subscription · Permissions'
-      },
-      {
-        title: 'Deliver',
-        description: 'A member area with reading and downloads authorized on the server.',
-        components: 'Portal · History · Downloads'
-      }
-    ],
-    foundationLabel: 'Platform infrastructure',
-    foundation: 'Identity · Storage · APIs · Deployment · Observability',
-    sovereigntyTitle: 'Sovereign infrastructure. Explicit decisions about data.',
-    sovereigntyLead:
-      'The architecture treats user data sovereignty as a requirement to define: hosting, permissions, export formats and recovery become part of the partnership roadmap and acceptance criteria.',
-    principles: [
-      {
-        title: 'Infrastructure control',
-        description:
-          'Define who operates hosting and storage and which external services participate in the solution.'
-      },
-      {
-        title: 'Access control',
-        description:
-          'Design permissions and isolation so each user can access only authorized content.'
-      },
-      {
-        title: 'Planned portability',
-        description:
-          'Define export formats, retention and recovery before implementation, according to user requirements.'
-      }
-    ],
-    evolutionTitle: 'Blockchain, metaverse and AI',
-    evolutionLead:
-      'Development paths for content platforms within the Merovelis B2B strategy. Each can enter the Engineering Partnership roadmap according to the business model and user requirements.',
-    evolutionCards: [
-      {
-        title: 'Blockchain and provenance',
-        description:
-          'Verifiable records of content origin and integrity, connected to identity and access rules. Private content and personal data remain off-chain, with their own storage and permissions.'
-      },
-      {
-        title: 'Metaverse and immersive environments',
-        description:
-          'Virtual spaces and 3D experiences for learning, events and communities, integrated with the platform’s identity and subscription system.'
-      },
-      {
-        title: 'AI in the experience',
-        description:
-          'Contextual assistants, content discovery and text or voice interaction to personalize the experience, with consent, access control and quality evaluation.'
-      }
-    ],
-    evolutionNote:
-      'Data sovereignty depends on the whole system: storage, key management, permissions and portability. Blockchain contributes verifiable records; the scope of each integration is defined and validated within the partnership.',
+    decisionWorkflow: {
+      title: 'How a disruption changes the cash forecast',
+      lead: 'A supplier delay can put a delivery window at risk and push back a payment. Strategos connects the update to operational commitments and the cash forecast so logistics and finance teams can see what they still have time to do.',
+      steps: [
+        {
+          title: 'Identify what changed',
+          description:
+            'Link the revised date to the purchase order, inventory and affected deliveries. Record the source of the update, the revised forecast and what has been confirmed.'
+        },
+        {
+          title: 'Compare responses',
+          description:
+            'Estimate the additional cost and collection dates if you wait for the supplier, expedite freight or split the delivery.'
+        },
+        {
+          title: 'Record the decision',
+          description:
+            'The person responsible chooses the action. The record brings together the evidence, rationale and outcome to inform the next decision.'
+        }
+      ],
+      metricsLabel: 'What finance tracks',
+      metrics: 'Budget variance · Gross margin · Projected cash balance',
+      closeTitle: 'From the decision to period-end close',
+      closeLead:
+        'By comparing budget, forecast and actuals, finance can see which receipts moved to a different period and which costs reduced margin. The decision record helps trace each variance back to its cause.',
+      simulationLabel: 'See the cash flow simulation'
+    },
     referencesTitle: 'Implementation references',
     referencesLead:
-      'The Portal and the Journal inform these technical capabilities. The references below describe the mechanisms; the engineering partnership is a separate engagement.',
+      'The Portal and the Journal show how Merovelis uses its infrastructure across other projects.',
     references: [
       {
         name: 'Merovelis Portal',
