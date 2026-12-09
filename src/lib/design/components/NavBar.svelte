@@ -5,7 +5,7 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import { NAV_SECTIONS, leafTitle, navLabel, resolveNav, localeSwitchHref } from '$design/nav';
   import { t } from '$lib/i18n/translate';
-  import { localizedHref } from '$lib/seo/alternates';
+  import { siteHref } from '$lib/seo/alternates';
   import type { Locale, PostAlternate } from '$types/content';
 
   interface Props {
@@ -15,17 +15,26 @@
   let { locale }: Props = $props();
 
   const tr = (key: string) => t(locale, key);
-  const href = (pathname: string) => localizedHref(locale, pathname);
+  const href = (path: string) => siteHref(locale, path);
 
   // Header in three rows: brand + language + contact; the five sections; and,
   // when the page belongs to a section, a band with that section's pages.
   const pathname = $derived($page.url.pathname);
   const nav = $derived(resolveNav(locale, pathname, leafTitle($page.data)));
   const band = $derived(nav.section && nav.section.children.length > 1 ? nav.section : undefined);
-  // Mobile section button: "Section › current page", when the page is not the
-  // section's own landing.
+  const fragmentItem = $derived(
+    $page.url.hash
+      ? band?.children.find((item) => href(item.path) === pathname + $page.url.hash)
+      : undefined
+  );
+  const activeItem = $derived(fragmentItem ?? nav.item);
+  const activeMarker = $derived(fragmentItem ? 'location' : 'page');
   const currentLabel = $derived(
-    nav.trail.length > 1 ? nav.trail[nav.trail.length - 1].label : undefined
+    fragmentItem
+      ? navLabel(locale, fragmentItem)
+      : nav.trail.length > 1
+        ? nav.trail[nav.trail.length - 1].label
+        : undefined
   );
 
   // A post names its address in each language it exists in.
@@ -154,8 +163,8 @@
             <li>
               <a
                 href={href(item.path)}
-                class:active={nav.item?.path === item.path}
-                aria-current={nav.item?.path === item.path ? 'page' : undefined}
+                class:active={activeItem?.path === item.path}
+                aria-current={activeItem?.path === item.path ? activeMarker : undefined}
               >
                 {navLabel(locale, item)}
               </a>
@@ -199,8 +208,9 @@
           <li>
             <a
               href={href(item.path)}
-              class:active={nav.item?.path === item.path}
-              aria-current={nav.item?.path === item.path ? 'page' : undefined}
+              class:active={activeItem?.path === item.path}
+              aria-current={activeItem?.path === item.path ? activeMarker : undefined}
+              onclick={() => (sectionOpen = false)}
             >
               {navLabel(locale, item)}
             </a>
@@ -217,7 +227,11 @@
         {#if section.children.length > 1}
           <ul>
             {#each section.children as item (item.path)}
-              <li><a href={href(item.path)}>{navLabel(locale, item)}</a></li>
+              <li>
+                <a href={href(item.path)} onclick={() => (menuOpen = false)}
+                  >{navLabel(locale, item)}</a
+                >
+              </li>
             {/each}
           </ul>
         {/if}

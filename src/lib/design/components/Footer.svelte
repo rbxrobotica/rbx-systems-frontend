@@ -36,9 +36,7 @@
           <li><a href={href('/sobre')}>{tr('nav.about')}</a></li>
           <li><a href={href('/historia')}>{tr('nav.history')}</a></li>
           <li><a href={href('/carreiras')}>{tr('nav.careers')}</a></li>
-          <li><a href={href('/leandro-damasio')}>{tr('nav.leandroDamasio')}</a></li>
-          <li><a href={href('/caue-alencar')}>{tr('nav.caueAlencar')}</a></li>
-          <li><a href={href('/flavia-ribeiro')}>{tr('nav.flaviaRibeiro')}</a></li>
+          <li><a href={href('/equipe')}>{tr('nav.team')}</a></li>
           <li><a href={href('/solucoes')}>{tr('nav.solutions')}</a></li>
           <li><a href={href('/produtos')}>{tr('nav.products')}</a></li>
         </ul>

@@ -1,8 +1,14 @@
 <script lang="ts">
-  import PageHeader from '$components/PageHeader.svelte';
   import Prose from '$components/Prose.svelte';
   import Seo from '$components/Seo.svelte';
+  import StrategosSimulation from '$components/StrategosSimulation.svelte';
   import { productsContent } from '$lib/content/products';
+  import {
+    forecast,
+    formatBRL,
+    responses,
+    simulationCopy
+  } from '$lib/content/strategos-simulation';
   import { localizedUrl, siteHref } from '$lib/seo/alternates';
   import { buildGraph } from '$lib/seo/schema';
   import { t } from '$lib/i18n/translate';
@@ -19,6 +25,11 @@
   // not from the CMS, so it renders when the content store is slow or down.
   const catalog = $derived(productsContent[data.locale]);
   const featured = $derived(catalog.products[0]);
+  const simulation = $derived(simulationCopy[data.locale]);
+  const previewScenarios = $derived([
+    { title: simulation.responses.wait.title, cash: forecast(responses.wait).closingCash },
+    { title: simulation.responses.split.title, cash: forecast(responses.split).closingCash }
+  ]);
   const others = $derived(catalog.products.slice(1));
   const engineering = $derived(catalog.engineeringProduct);
   // Every address goes out through siteHref: under the locale segment and in
@@ -30,37 +41,42 @@
 
 <Seo {title} {description} locale={data.locale} {schema} />
 
-{#if data.page}
-  <PageHeader
-    eyebrow={data.page.eyebrow}
-    title={data.page.title || t(data.locale, 'home.headline')}
-    lead={data.page.lead || t(data.locale, 'home.body')}
-    body={data.page.body}
-  />
-{:else}
-  <PageHeader title={t(data.locale, 'home.headline')} lead={t(data.locale, 'home.body')} />
-{/if}
-
-<div class="actions">
-  <a href={productsHref} class="rbx-cta">{t(data.locale, 'home.ctaProducts')}</a>
-  <a href="{productsHref}#{featured.id}" class="quiet-link">
-    {t(data.locale, 'home.ctaStrategos')}
-  </a>
-</div>
-
-<section class="featured" aria-labelledby="featured-name">
-  <div class="featured-heading">
-    <p class="rbx-eyebrow accent">{t(data.locale, 'home.featuredEyebrow')}</p>
-    <h2 id="featured-name">{featured.name}</h2>
-    <p class="meta">{featured.category} · {featured.context}</p>
+<section class="hero" aria-labelledby="strategos-hero">
+  <div class="hero-copy">
+    <p class="rbx-eyebrow accent">{featured.name} · {featured.context}</p>
+    <h1 id="strategos-hero">{simulation.hero}</h1>
+    <p class="hero-definition">{featured.description}</p>
+    <div class="actions">
+      <a href="#strategos-simulation" class="rbx-cta">{simulation.open}</a>
+      {#if featured.href}
+        <a class="quiet-link" href={href(featured.href)}>{featured.linkLabel}</a>
+      {/if}
+    </div>
   </div>
-  <div class="featured-body">
-    <p>{featured.description}</p>
-    <ul class="capabilities">
-      {#each featured.capabilities as capability}<li>{capability}</li>{/each}
-    </ul>
-    {#if featured.href}<a href={href(featured.href)}>{featured.linkLabel}</a>{/if}
-  </div>
+
+  <aside class="forecast-preview" aria-labelledby="strategos-preview">
+    <p class="rbx-eyebrow accent">{simulation.preview}</p>
+    <h2 id="strategos-preview">{simulation.previewTitle}</h2>
+    <p>{simulation.previewCash}</p>
+    <dl>
+      {#each previewScenarios as { title: optionTitle, cash } (optionTitle)}
+        <div>
+          <dt>{optionTitle}</dt>
+          <dd class:negative={cash < 0}>{formatBRL(data.locale, cash)}</dd>
+        </div>
+      {/each}
+    </dl>
+  </aside>
+</section>
+
+<StrategosSimulation locale={data.locale} />
+
+<section class="company" aria-labelledby="home-company">
+  <h2 id="home-company" class="section-title">
+    {data.page?.title || t(data.locale, 'home.headline')}
+  </h2>
+  <p class="section-lead">{data.page?.lead || t(data.locale, 'home.body')}</p>
+  {#if data.page?.body}<p class="section-lead">{data.page.body}</p>{/if}
 </section>
 
 <section aria-labelledby="home-products">
@@ -111,7 +127,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--s-4);
-    margin-bottom: var(--s-8);
+    margin-top: var(--s-5);
   }
   .quiet-link,
   .all-products,
@@ -142,50 +158,68 @@
   .platforms-lead {
     margin-top: var(--s-4);
   }
-  .featured {
+  .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--s-6);
-    padding: var(--s-6);
-    border: 1px solid var(--border);
-    border-top: 2px solid var(--accent-line, var(--cta));
-    border-radius: var(--radius-md);
-    background: var(--bg-1);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--s-5), 5vw, var(--s-8));
+    padding-block: clamp(var(--s-5), 5vw, var(--s-8)) var(--s-3);
   }
-  .featured-heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-2);
-  }
-  .featured h2 {
-    font-size: var(--text-3xl);
-    font-weight: 300;
+  .hero h1 {
+    max-width: 22ch;
+    margin: var(--s-3) 0 var(--s-4);
+    font-size: clamp(var(--text-3xl), 5.5vw, var(--text-5xl));
+    font-weight: 400;
     line-height: var(--lead-tight);
     letter-spacing: var(--track-tight);
   }
-  .featured-body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-4);
-  }
-  .featured-body > p {
-    font-size: var(--text-lg);
-    font-weight: 300;
-    color: var(--fg-0);
-    max-width: var(--prose-w);
-  }
-  .capabilities {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--track-wide);
+  .hero-definition {
+    max-width: 55ch;
     color: var(--fg-1);
+    font-size: var(--text-lg);
+  }
+  .forecast-preview {
+    padding: clamp(var(--s-4), 3vw, var(--s-6));
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent-line);
+    border-radius: var(--radius-md);
+    background: var(--bg-1);
+  }
+  .forecast-preview h2 {
+    margin: var(--s-3) 0 var(--s-1);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: var(--lead-snug);
+  }
+  .forecast-preview > p:not(.accent),
+  .forecast-preview dt {
+    color: var(--fg-1);
+    font-size: var(--text-sm);
+  }
+  .forecast-preview dl {
+    display: grid;
+    gap: var(--s-2);
+    margin: var(--s-4) 0 0;
+  }
+  .forecast-preview dl div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: var(--s-2);
+  }
+  .forecast-preview dd {
+    margin: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .forecast-preview .negative {
+    color: var(--err);
   }
   .section-title {
     font-size: var(--text-2xl);
@@ -236,9 +270,12 @@
     margin-top: var(--s-5);
   }
   @media (max-width: 767px) {
-    .featured {
+    .hero {
       grid-template-columns: minmax(0, 1fr);
-      padding: var(--s-5);
+      margin-bottom: var(--s-5);
+    }
+    .forecast-preview {
+      max-width: 36rem;
     }
   }
   @media (max-width: 600px) {

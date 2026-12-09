@@ -4,10 +4,10 @@
  * section, band item and breadcrumb trail.
  *
  * Paths in the model are canonical pt-BR routes, without the locale segment.
+ * Band links may include a fragment to point to a section on a page.
  * A requested path arrives as /en/about or /pt-br/sobre: the segment is
  * dropped and the rest respelled to its canonical form before it is matched,
- * so either spelling resolves. Hrefs go out through `localizedHref`, with the
- * segment and the spelling of the active language.
+ * so either spelling resolves. Links are localized to the active language.
  *
  * The visible breadcrumb and the BreadcrumbList structured data are both
  * derived from `resolveNav`, with the same page title from `leafTitle`, so
@@ -18,15 +18,15 @@ import { t } from '$lib/i18n/translate';
 import type { Locale, PostAlternate } from '$types/content';
 
 export interface NavItem {
-  /** Canonical internal path (pt-BR route). */
+  /** Canonical internal path (pt-BR route), optionally with a fragment. */
   path: string;
   /** i18n key of the label. Omitted when the label is a proper name. */
   labelKey?: string;
   /** Literal label (product names). */
   label?: string;
   /**
-   * Known pages that belong under this item without being band items:
-   * person pages under Equipe.
+   * Known pages that belong under this item without being band items,
+   * such as person pages under Equipe.
    */
   pages?: NavItem[];
   /**
@@ -50,6 +50,10 @@ export const NAV_SECTIONS: NavSection[] = [
     path: '/produtos',
     children: [
       { path: '/produtos', labelKey: 'nav.overview' },
+      { path: '/produtos#strategos', label: 'Strategos' },
+      { path: '/produtos#verentir', label: 'Verentir' }
+    ],
+    pages: [
       { path: '/produtos/robson', label: 'Robson', under: ['/robson'] },
       { path: '/produtos/briefing-btc', label: 'Briefing BTC' }
     ]
@@ -115,7 +119,7 @@ export interface Crumb {
 export interface NavState {
   /** Active primary section, when the page belongs to one. */
   section?: NavSection;
-  /** Band item to highlight: the page itself, or the item it sits under. */
+  /** Current page or parent item, which may also appear in the band. */
   item?: NavItem;
   /**
    * Breadcrumb after Home, ending in the current page. Empty on the home
@@ -189,7 +193,7 @@ export function resolveNav(locale: Locale, rawPathname: string, leaf?: string): 
   };
 
   for (const section of NAV_SECTIONS) {
-    const found = locate(section.children, path);
+    const found = locate([...section.children, ...(section.pages ?? [])], path);
     if (!found) continue;
     // The first band item is the section's own landing page.
     const isLanding = found.item.path === section.path;
