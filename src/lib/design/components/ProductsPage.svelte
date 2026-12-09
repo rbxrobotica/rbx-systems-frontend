@@ -21,6 +21,7 @@
 
   // eslint-disable-next-line security/detect-object-injection -- locale is the Locale prop: 'pt-BR' or 'en'
   const content = $derived(productsContent[locale]);
+  const workflow = $derived(content.decisionWorkflow);
   const pageUrl = $derived(`${SITE_ORIGIN}${$page.url.pathname}`);
   const schema = $derived(
     buildGraph(locale, pageUrl, content.title, content.description, [
@@ -161,52 +162,29 @@
 
   <section class="platform" aria-labelledby="platform-title">
     <div class="section-heading">
-      <p class="eyebrow">{content.platformEyebrow}</p>
-      <h2 id="platform-title">{content.platformTitle}</h2>
-      <p>{content.platformLead}</p>
+      <p class="eyebrow">Strategos</p>
+      <h2 id="platform-title">{workflow.title}</h2>
+      <p>{workflow.lead}</p>
     </div>
     <ol class="platform-layers">
-      {#each content.layers as layer, index}
+      {#each workflow.steps as step, index (step.title)}
         <li>
           <span class="layer-number" aria-hidden="true">0{index + 1}</span>
-          <h3>{layer.title}</h3>
-          <p>{layer.description}</p>
-          <span class="layer-components">{layer.components}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
         </li>
       {/each}
     </ol>
     <div class="foundation">
-      <span class="eyebrow">{content.foundationLabel}</span>
-      <p>{content.foundation}</p>
+      <span class="eyebrow">{workflow.metricsLabel}</span>
+      <p>{workflow.metrics}</p>
     </div>
-    <div class="sovereignty">
-      <div class="section-heading">
-        <h3>{content.sovereigntyTitle}</h3>
-        <p>{content.sovereigntyLead}</p>
-      </div>
-      <dl class="principles">
-        {#each content.principles as principle}
-          <div>
-            <dt>{principle.title}</dt>
-            <dd>{principle.description}</dd>
-          </div>
-        {/each}
-      </dl>
-    </div>
-    <div class="evolution">
-      <div class="section-heading">
-        <h3>{content.evolutionTitle}</h3>
-        <p>{content.evolutionLead}</p>
-      </div>
-      <div class="evolution-grid">
-        {#each content.evolutionCards as capability}
-          <article>
-            <h4>{capability.title}</h4>
-            <p>{capability.description}</p>
-          </article>
-        {/each}
-      </div>
-      <p class="evolution-note">{content.evolutionNote}</p>
+    <div class="financial-close">
+      <h3>{workflow.closeTitle}</h3>
+      <p>{workflow.closeLead}</p>
+      <a class="rbx-cta" href={siteHref(locale, '/#strategos-simulation')}
+        >{workflow.simulationLabel}</a
+      >
     </div>
   </section>
 
@@ -491,15 +469,9 @@
     line-height: var(--lead-snug);
   }
   .platform-layers p {
-    margin: var(--s-3) 0 var(--s-5);
+    margin-top: var(--s-3);
     color: var(--fg-1);
     font-size: var(--text-sm);
-  }
-  .layer-components {
-    margin-top: auto;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--fg-1);
   }
   .foundation {
     display: flex;
@@ -518,53 +490,13 @@
     font-size: var(--text-sm);
     color: var(--fg-1);
   }
-  .sovereignty {
-    margin-top: var(--s-7);
+  .financial-close {
+    margin-top: var(--s-6);
   }
-
-  .evolution {
-    margin-top: var(--s-7);
-    padding-top: var(--s-6);
-    border-top: 1px solid var(--border-strong);
-  }
-
-  .evolution-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-5);
-  }
-
-  .evolution-grid h4 {
-    font-size: var(--text-base);
-    font-weight: 500;
-    margin-bottom: var(--s-3);
-  }
-
-  .evolution-grid p,
-  .evolution-note {
+  .financial-close p {
+    max-width: var(--prose-w);
+    margin: var(--s-3) 0 var(--s-4);
     color: var(--fg-1);
-    font-size: var(--text-sm);
-    line-height: var(--lead-loose);
-  }
-
-  .evolution-note {
-    margin-top: var(--s-5);
-  }
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-5);
-    margin: 0;
-  }
-  dt {
-    margin-bottom: var(--s-2);
-    font-weight: 500;
-  }
-  dd {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--fg-1);
-    line-height: var(--lead-loose);
   }
   .reference-grid {
     display: grid;
@@ -636,8 +568,6 @@
     .external-reference,
     .additional-grid,
     .platform-layers,
-    .principles,
-    .evolution-grid,
     .reference-grid {
       grid-template-columns: minmax(0, 1fr);
     }
