@@ -131,11 +131,28 @@ test('the router matches a page without its segment and leaves host-wide paths a
   assert.equal(routed('/en/sitemap.xml'), '/sitemap.xml');
   assert.equal(routed('/sitemap.xml'), '/sitemap.xml');
   assert.equal(routed('/api/chat'), '/api/chat');
+  assert.equal(routed('/.well-known/nostr.json'), '/.well-known/nostr.json');
   // One address per host-wide resource: under a segment it matches nothing.
   for (const pathname of ['/en/api/chat', '/pt-br/healthz', '/en/robots.txt', '/en/brand/x.svg']) {
     assert.equal(routed(pathname), pathname);
     assert.ok(!endpointRoutes.includes(routed(pathname)), pathname);
   }
+});
+
+test('NIP-05 identification is served at the bare domain without a locale redirect', async () => {
+  const address = '/.well-known/nostr.json';
+  assert.equal(resolveRedirect(onSite(address, { search: '?name=leandro' })), undefined);
+  assert.equal(resolveRedirect(onSite(address, { search: '?name=psyctl' })), undefined);
+  assert.equal(routed(`/en${address}`), `/en${address}`);
+
+  const { GET } = loadTypeScriptGraph(source('routes/.well-known/nostr.json/+server.ts'));
+  const response = GET();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('access-control-allow-origin'), '*');
+  const { names } = await response.json();
+  assert.deepEqual(Object.keys(names), ['leandro', 'psyctl']);
+  assert.match(names.leandro, /^[0-9a-f]{64}$/);
+  assert.equal(names.psyctl, names.leandro);
 });
 
 test('a path is spelled for a language, and a link written as a site path gets its segment', () => {
