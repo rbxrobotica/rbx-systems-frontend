@@ -89,6 +89,7 @@ const HOST_WIDE_ROOTS = [
   '/api',
   '/_app',
   '/healthz',
+  '/.well-known/nostr.json',
   '/robots.txt',
   '/rss-style.xsl',
   '/estudos',
