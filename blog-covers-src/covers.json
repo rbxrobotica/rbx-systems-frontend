@@ -362,6 +362,15 @@
       "motif": "persistent-stop",
       "accent": "green",
       "alt": "Abstract ladder of stop levels measured from a reference mark, with the fill sitting slightly above it"
+    },
+    {
+      "slug": "2026-12-21-quando-um-agente-precisa-esquecer",
+      "title": "When an agent needs to forget",
+      "extension": "png",
+      "revision": 1,
+      "motif": "withdrawn-source",
+      "accent": "cyan",
+      "alt": "Abstract paired streams of evidence with one path dissolving before the memory core"
     }
   ]
 }

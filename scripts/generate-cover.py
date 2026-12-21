@@ -579,7 +579,32 @@ def _deliberation_kernel(a: str, b: str) -> str:
     return group(items)
 
 
+def _withdrawn_source(a: str, b: str) -> str:
+    items = []
+    for i in range(25):
+        offset = (i - 12) * 6
+        alpha = round(0.82 - abs(i - 12) * 0.046, 3)
+        items.append(path(
+            f"M 155 {184 + offset} C 420 {184 - offset}, 473 {315 + offset}, 837 {315 + offset * .16}",
+            stroke=a, stroke_width=1.8, opacity=alpha, fill="none"))
+        items.append(path(
+            f"M 155 {446 + offset} C 316 {446 - offset}, 385 {425 + offset}, {485 + (i * 43) % 83} {393 + offset * .63}",
+            stroke="#f2b84b", stroke_width=1.7, opacity=alpha, fill="none"))
+        for j in range(6):
+            x = 570 + j * 26 + (i * 11 + j * 17) % 22
+            y = 390 - j * 9 + (i * 19 + j * 7) % 88 - 44
+            items.append(circle(x, y, 2.4 - j * .27, fill="#f2b84b", opacity=alpha))
+    for x, y, color, size in ((155, 184, a, 37), (155, 446, "#f2b84b", 37), (858, 315, a, 95)):
+        items.append(circle(x, y, size, fill="#081117", stroke=color, stroke_width=2.5))
+        for i in range(1, 8):
+            items.append(circle(x, y, size * (1 + i * .14), stroke=color,
+                                stroke_width=1.3, fill="none", opacity=round(.6 / i, 3)))
+        items.append(node(x, y, color, size * .32, halo=True))
+    return group(items)
+
+
 MOTIFS = {
+    "withdrawn-source": _withdrawn_source,
     "immutable-ledger": _immutable_ledger,
     "resilient-layers": _resilient_layers,
     "system-boundary": _system_boundary,
