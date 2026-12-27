@@ -1,6 +1,6 @@
-# RBX Systems — Public Website
+# Merovelis AI — Public Website
 
-Public-facing institutional website for **RBX Systems** (`merovelis.com/pt-br` / `merovelis.com/en`).
+Public-facing institutional website for **Merovelis AI** (`merovelis.com/en`; the `merovelis.com/pt-br` route retains legacy Portuguese content). New published editorial content is in English.
 Built with **SvelteKit 5**, **TypeScript** and `@sveltejs/adapter-node` (SSR).
 
 Content (site pages and blog posts) is stored in a private S3-compatible bucket
@@ -110,7 +110,7 @@ See `docs/AGENT-BLOG-PUBLISHING.md` and `docs/BLOG.md`.
 
 ---
 
-© RBX Systems. All rights reserved.
+© Merovelis AI. All rights reserved.
 
 ## PI IV: criminalidade local em São Paulo
 
