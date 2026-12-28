@@ -1,14 +1,14 @@
-# Blog — RBX Systems
+# Blog — Merovelis AI
 
 > **Atualizado 2026-07-08:** o site é **SvelteKit SSR** (não mais Next.js/ISR). O bucket é **privado**; capas são servidas via proxy `/api/blog/cover/...`. Propagação após publish: **~60s** (TTL do Content Gateway), sem stale fallback e sem redeploy. Workflow canônico e atual: `~/docs/rbx-content-publish-workflow.md`. O restante deste arquivo mantém a orientação editorial (estilo, PT-BR, specs de capa) — ignore quaisquer remanescentes de MDX/ISR.
 
-O blog vive em **merovelis.com/pt-br/blog**. Posts são arquivos Markdown armazenados no Contabo Object Storage (S3-compatible, **bucket privado**). Publicar não requer deploy — o site lê o S3 server-side via Content Gateway e reflete mudanças em **~60s** (TTL do cache do gateway).
+O conteúdo novo do blog é publicado em **merovelis.com/en/blog**. A rota `merovelis.com/pt-br/blog` mantém o arquivo legado em português. Posts são arquivos Markdown armazenados no Contabo Object Storage (S3-compatible, **bucket privado**). Publicar não requer deploy — o site lê o S3 server-side via Content Gateway e reflete mudanças em **~60s** (TTL do cache do gateway).
 
 ---
 
 ## Regras editoriais
 
-- **Idioma:** posts podem ter variantes em `pt-BR` e `en`
+- **Idioma:** todo conteúdo novo publicado é em inglês (`en`); a rota `pt-BR` mantém apenas o legado já publicado
 - **Seleção de idioma:** `merovelis.com/pt-br` usa `pt-BR`, `merovelis.com/en` usa `en`, e o toggle do header aponta para a mesma página no outro segmento de idioma
 - **Tom:** direto, claro, institucional — estilo Cursor ou Anthropic
 - **Sem detalhes sensíveis de segurança:** não expor IPs internos, credenciais, topologia de rede, ou incidentes em aberto
@@ -37,7 +37,7 @@ s3://rbx-content/
 ---
 title: 'Título do post'
 date: 'YYYY-MM-DD'
-author: 'RBX Systems'
+author: 'Merovelis AI'
 authorRole: 'Engineering Team'
 tags: [tag1, tag2]
 excerpt: 'Uma frase que resume o post. Aparece na listagem e no topo da página.'

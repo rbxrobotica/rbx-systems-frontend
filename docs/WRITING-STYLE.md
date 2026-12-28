@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide defines the editorial voice for RBX Systems blog posts. The goal is to sound institutional, precise, and human, not AI-generated.
+This guide defines the editorial voice for Merovelis AI blog posts. The goal is to sound institutional, precise, and human, not AI-generated.
 
 ---
 
@@ -127,7 +127,7 @@ Use Markdown tables when comparing data:
 
 ## Tone
 
-- **Institutional but not corporate**: Write as "RBX Systems" or "the RBX engineering team", not as a faceless brand.
+- **Institutional but not corporate**: Write as "Merovelis AI" or "the Merovelis engineering team", not as a faceless brand.
 - **Confident but not arrogant**: State facts clearly without hedging ("is", not "seems to be"), but acknowledge trade-offs.
 - **Technical but not academic**: Use precise terminology, but don't write like a research paper.
 
@@ -146,10 +146,8 @@ Never include:
 
 ## Language
 
-Blog posts may be published in **English** and **pt-BR**.
+New blog posts are published in **English** (`en`) at `merovelis.com/en`.
 
-- Prefer English for `merovelis.com/en`
-- Prefer pt-BR for `merovelis.com/pt-br`
-- When both variants exist, keep them semantically aligned instead of writing two unrelated articles under the same slug
-- In `pt-BR`, use standard Portuguese orthography with UTF-8 accents and cedilha
-- Never replace Portuguese diacritics with ASCII approximations such as `nao`, `producao`, `configuracao`, or `execucao`
+- The `merovelis.com/pt-br` route retains previously published legacy posts.
+- Do not create new Portuguese variants for publication.
+- Legacy `pt-BR` posts keep standard Portuguese orthography with UTF-8 accents and cedilha; never replace diacritics with ASCII approximations such as `nao`, `producao`, `configuracao`, or `execucao`.
